@@ -1,0 +1,46 @@
+﻿@model Plan_Treninga.Models.Trening
+@{ ViewBag.Title = "Izmeni Vežbu"; }
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card shadow">
+            <div class="card-header bg-warning text-dark text-center">
+                <h4 class="mb-0">Izmeni Podatke o Vežbi</h4>
+            </div>
+            <div class="card-body p-4">
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.HiddenFor(m => m.Id) 
+
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.NazivVezbe, "Naziv Vežbe", new { @class = "form-label" })
+                        @Html.EditorFor(m => m.NazivVezbe, new { htmlAttributes = new { @class = "form-control" } })
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Kategorija</label>
+                        @Html.DropDownListFor(m => m.Kategorija, new SelectList(new[] { "Grudi", "Leđa", "Noge", "Ramena", "Ruke", "Kardio" }), new { @class = "form-select" })
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col">
+                            <label>Težina (kg)</label>
+                            @Html.EditorFor(m => m.Tezina, new { htmlAttributes = new { @class = "form-control" } })
+                        </div>
+                        <div class="col">
+                            <label>Ponavljanja</label>
+                            @Html.EditorFor(m => m.BrojPonavljanja, new { htmlAttributes = new { @class = "form-control" } })
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-warning">Sačuvaj izmene</button>
+                        @Html.ActionLink("Odustani", "Index", null, new { @class = "btn btn-light" })
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+

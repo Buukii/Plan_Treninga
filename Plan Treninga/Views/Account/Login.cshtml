@@ -1,0 +1,23 @@
+﻿@model Plan_Treninga.Models.Korisnik
+@{ ViewBag.Title = "Prijava"; }
+
+<h2>Prijava</h2>
+<div class="row">
+    <div class="col-md-6">
+        @using (Html.BeginForm())
+        {
+            <div class="form-group mb-3">
+                <label>Korisničko ime</label>
+                <input type="text" name="username" class="form-control" required />
+            </div>
+            <div class="form-group mb-3">
+                <label>Lozinka</label>
+                <input type="password" name="password" class="form-control" required />
+            </div>
+            if (ViewBag.Error != null)
+            {<p class="text-danger">@ViewBag.Error</p>}
+            <button type="submit" class="btn btn-primary">Uloguj se</button>
+        }
+    </div>
+</div>
+

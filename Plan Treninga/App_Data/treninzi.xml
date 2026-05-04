@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Treninzi>
+  <Trening>
+    <Id>1</Id>
+    <NazivVezbe>Triceps Pushdown</NazivVezbe>
+    <Kategorija>Ruke</Kategorija>
+    <Tezina>40</Tezina>
+    <BrojPonavljanja>8</BrojPonavljanja>
+  </Trening>
+  <Trening>
+    <Id>2</Id>
+    <NazivVezbe>Bench Press</NazivVezbe>
+    <Kategorija>Grudi</Kategorija>
+    <Tezina>130</Tezina>
+    <BrojPonavljanja>1</BrojPonavljanja>
+  </Trening>
+</Treninzi>

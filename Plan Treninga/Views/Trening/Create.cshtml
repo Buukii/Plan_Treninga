@@ -1,0 +1,56 @@
+﻿@model Plan_Treninga.Models.Trening
+
+@{
+    ViewBag.Title = "Dodaj Vežbu";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card shadow-lg border-0">
+            <div class="card-header bg-primary text-white text-center p-3">
+                <h4 class="mb-0">Nova Vežba</h4>
+            </div>
+            <div class="card-body p-4">
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.NazivVezbe, "Šta treniraš?", new { @class = "form-label fw-bold" })
+                        @Html.EditorFor(m => m.NazivVezbe, new { htmlAttributes = new { @class = "form-control", placeholder = "npr. Bench Press" } })
+                        @Html.ValidationMessageFor(m => m.NazivVezbe, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Kategorija</label>
+                        @Html.DropDownListFor(m => m.Kategorija, new SelectList(new[] { "Grudi", "Leđa", "Noge", "Ramena", "Ruke", "Kardio" }),
+                            "-- Odaberi mišićnu grupu --", new { @class = "form-select" })
+                        @Html.ValidationMessageFor(m => m.Kategorija, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col">
+                            <label class="form-label fw-bold">Kilaža (kg)</label>
+                            @Html.EditorFor(m => m.Tezina, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(m => m.Tezina, "", new { @class = "text-danger" })
+                        </div>
+                        <div class="col">
+                            <label class="form-label fw-bold">Ponavljanja</label>
+                            @Html.EditorFor(m => m.BrojPonavljanja, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(m => m.BrojPonavljanja, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">💾 Sačuvaj u XML</button>
+                        @Html.ActionLink("Nazad na listu", "Index", null, new { @class = "btn btn-light" })
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
